@@ -4,7 +4,7 @@ Esta carpeta contiene la versión web de Plan Guau preparada como PWA:
 - `index.html`: la aplicación que ya tenías, conservando su diseño y secciones.
 - `manifest.webmanifest`: nombre, iconos y ajustes de instalación.
 - `sw.js`: caché básica para cargar la estructura de la app con conexión intermitente.
-- `icons/`: iconos de la aplicación.
+- `icon/`: iconos de la aplicación.
 
 ## Cómo probarla en Android
 1. Publica el contenido de esta carpeta en un alojamiento HTTPS (por ejemplo, Netlify).
