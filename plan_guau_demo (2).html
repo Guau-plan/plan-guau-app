@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244b3b">
+<title>Plan Guau — Tu vida con mascota</title>
+<style>
+:root{--green:#244b3b;--green2:#35664f;--cream:#f6f4ed;--paper:#fffefa;--ink:#24332b;--muted:#758078;--line:#e6e8df;--orange:#e89a5b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:22px max(20px,calc((100vw - 1080px)/2)) 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:25px;font-weight:850;letter-spacing:-1px}.brand span{color:#f3bd83}.tag{font-size:12px;color:#d9e5db}
+main{max-width:1080px;margin:0 auto;padding:22px 18px 100px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:4px 0 20px}.welcome h1{font-size:25px;line-height:1.15;margin:0 0 5px;letter-spacing:-.7px}.muted{color:var(--muted)}.pill{display:inline-flex;background:#e7eee7;color:var(--green);padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 3px 14px #253d2b08}.pet-card{background:linear-gradient(130deg,#e7efe7,#f8f2e7);display:flex;align-items:center;gap:15px;min-height:145px}.avatar{width:78px;height:78px;border-radius:23px;background:#fff;display:grid;place-items:center;font-size:42px;flex-shrink:0}.pet-card h2{margin:0 0 4px;font-size:22px}.pet-card p{margin:0;color:#627167}.section-title{font-size:17px;margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.stat{background:#f7f7f1;border-radius:13px;padding:12px}.stat b{display:block;font-size:20px}.stat small{color:var(--muted)}
+.action{border:0;border-radius:12px;background:var(--green);color:white;padding:11px 15px;font-weight:750;cursor:pointer}.action.secondary{background:#e8eee8;color:var(--green)}.action.orange{background:var(--orange);color:#35291f}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.reminder{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.reminder:last-child{border:0}.dot{width:10px;height:10px;border-radius:50%;background:var(--orange);flex-shrink:0}.reminder strong{display:block}.reminder small{color:var(--muted)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaee;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}.navinner{max-width:700px;width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.nav button{background:none;border:0;padding:11px 4px 9px;color:#718077;font-size:11px;font-weight:700;cursor:pointer}.nav button span{display:block;font-size:20px;margin-bottom:2px}.nav button.active{color:var(--green)}
+.page{display:none}.page.active{display:block}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;font-weight:750;color:#5e6b62}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe4dc;background:white;border-radius:10px;padding:11px;font:inherit;color:var(--ink)}.field textarea{min-height:75px}.place{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.place:last-child{border:0}.place h3{margin:0 0 3px;font-size:15px}.place p{margin:0;color:var(--muted);font-size:13px}.tagdemo{font-size:10px;background:#fff0dc;color:#8b5528;padding:4px 7px;border-radius:8px;height:max-content;white-space:nowrap}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filters input,.filters select{border:1px solid var(--line);background:white;border-radius:10px;padding:9px;font:inherit;min-width:0}.notice{font-size:12px;color:#77664e;background:#fff4e5;border:1px solid #f1dfc4;padding:11px 12px;border-radius:12px;margin-top:12px}.empty{color:var(--muted);padding:14px 0}.hidden{display:none!important}
+@media(max-width:700px){.grid,.two{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}.pet-card{min-height:125px}main{padding-top:18px}.card{padding:16px}}
+
+.navinner{max-width:900px}.nav button{min-width:0}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{font-family:inherit}
+.leaflet-marker-icon.paw-marker{font-size:25px;text-align:center;line-height:34px;background:#fffefa;border:2px solid #244b3b;border-radius:50%;box-shadow:0 2px 8px #0002}
+.docrow{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+@media(max-width:420px){.nav button{font-size:9px;padding-left:1px;padding-right:1px}.nav button span{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">Plan <span>Guau</span> 🐾</div><div class="tag">Tu vida con mascota, más fácil</div></div><div class="pill" style="background:#ffffff20;color:white">PRIMERA DEMO</div></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="welcome"><div><h1>¡Hola! Qué buen plan 🐶</h1><div class="muted">Todo lo importante de tu compañero, en un mismo sitio.</div></div><span class="pill">Versión de prueba</span></div>
+ <div class="grid">
+  <div>
+   <div class="card pet-card"><div class="avatar" id="homeEmoji">🐶</div><div><h2 id="homeName">Tu mascota</h2><p id="homeMeta">Añade su perfil para empezar</p><div class="actions"><button class="action secondary" onclick="showPage('pet')">Editar perfil</button></div></div></div>
+   <div class="card" style="margin-top:15px"><h2 class="section-title">Próximos cuidados</h2><div id="homeReminders"><div class="empty">Todavía no tienes recordatorios. Añade uno en “Cuidados”.</div></div><div class="actions"><button class="action" onclick="showPage('care')">Añadir cuidado</button></div></div>
+  </div>
+  <div>
+   <div class="card"><h2 class="section-title">Plan Guau cerca de ti</h2><p class="muted" style="margin-top:-5px">Descubre sitios para disfrutar juntos.</p><div class="stats"><div class="stat"><b>🍽️</b><small>Restaurantes</small></div><div class="stat"><b>🏖️</b><small>Playas</small></div><div class="stat"><b>🏨</b><small>Alojamientos</small></div><div class="stat"><b>🩺</b><small>Veterinarios</small></div></div><div class="actions"><button class="action" onclick="showPage('places')">Explorar lugares</button></div></div>
+   <div class="card" style="margin-top:15px"><h2 class="section-title">Un plan mejor juntos</h2><p class="muted">Guarda sitios, organiza sus cuidados y prepara escapadas sin dejar a nadie atrás.</p><div class="notice">Los lugares que aparecen en esta demo son ejemplos ficticios. Comprobaremos las condiciones antes de publicar un directorio real.</div></div>
+  </div>
+ </div>
+</section>
+<section id="pet" class="page">
+ <div class="welcome"><div><h1>Mi mascota</h1><div class="muted">Su pequeña ficha, siempre a mano.</div></div></div>
+ <div class="card"><h2 class="section-title">Perfil de tu mascota</h2>
+  <div class="two"><div class="field"><label>Nombre</label><input id="petName" placeholder="Ej. Luna"></div><div class="field"><label>Especie</label><select id="petSpecies"><option value="Perro">Perro</option><option value="Gato">Gato</option><option value="Otra">Otra</option></select></div><div class="field"><label>Raza</label><input id="petBreed" placeholder="Ej. Mestiza"></div><div class="field"><label>Fecha de nacimiento</label><input id="petBirth" type="date"></div><div class="field"><label>Peso (kg)</label><input id="petWeight" type="number" step=".1" placeholder="Ej. 12"></div><div class="field"><label>Sexo</label><select id="petSex"><option>No especificado</option><option>Hembra</option><option>Macho</option></select></div></div>
+  <div class="field"><label>Notas importantes (alimentación, alergias, etc.)</label><textarea id="petNotes" placeholder="Información útil para su cuidado"></textarea></div>
+  <button class="action" onclick="savePet()">Guardar perfil</button><span id="petSaved" class="muted" style="margin-left:10px"></span>
+ </div>
+ <div class="notice">Esta demo guarda los datos en este dispositivo y navegador. No introduzcas datos sensibles ni documentos veterinarios reales todavía.</div>
+</section>
+<section id="care" class="page">
+ <div class="welcome"><div><h1>Cuidados y recordatorios</h1><div class="muted">Vacunas, revisiones, medicación y mucho más.</div></div></div>
+ <div class="card"><h2 class="section-title">Añadir recordatorio</h2><div class="two"><div class="field"><label>Tipo de cuidado</label><select id="careType"><option>Vacuna</option><option>Desparasitación</option><option>Revisión veterinaria</option><option>Medicación</option><option>Peluquería</option><option>Otro</option></select></div><div class="field"><label>Fecha</label><input id="careDate" type="date"></div></div><div class="field"><label>Detalle</label><input id="careDetail" placeholder="Ej. Recordatorio vacuna anual"></div><button class="action" onclick="addCare()">Guardar recordatorio</button></div>
+ <div class="card" style="margin-top:15px"><h2 class="section-title">Tu agenda</h2><div id="careList" class="empty">No hay recordatorios todavía.</div></div>
+ <div class="notice">Plan Guau ayuda a organizar información, pero no sustituye el consejo ni el seguimiento de un veterinario.</div>
+</section>
+<section id="places" class="page">
+ <div class="welcome"><div><h1>Planes cerca de ti</h1><div class="muted">Lugares para compartir buenos momentos.</div></div></div>
+ <div class="card"><div class="filters"><input id="placeSearch" placeholder="Buscar lugar o localidad…" oninput="renderPlaces()"><select id="placeCategory" onchange="renderPlaces()"><option value="">Todas las categorías</option><option>Restaurantes</option><option>Veterinarios</option><option>Hoteles</option><option>Playa perros</option><option>Parques perros</option><option>Tiendas de perros</option><option>Otros</option></select></div><div id="map" style="height:340px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:10px 0 14px"></div><div id="placeList"></div><div class="notice">⚠️ Ejemplos ficticios para probar el diseño. No representan establecimientos reales ni confirman que admitan mascotas. La versión pública necesitará fuentes y fecha de verificación para cada ficha.</div></div>
+</section>
+<section id="docs" class="page">
+ <div class="welcome"><div><h1>Documentación</h1><div class="muted">Ten localizada la información importante de tu mascota.</div></div></div>
+ <div class="card">
+  <h2 class="section-title">Añadir documento</h2>
+  <div class="field"><label>Tipo de documento</label><select id="docType"><option>Pasaporte para animales de compañía</option><option>Cartilla sanitaria</option><option>Microchip / identificación</option><option>Vacunación antirrábica</option><option>Seguro de responsabilidad civil</option><option>Informe veterinario</option><option>Otro</option></select></div>
+  <div class="field"><label>Nombre o descripción</label><input id="docName" placeholder="Ej. Cartilla de Luna"></div>
+  <div class="two"><div class="field"><label>Fecha de emisión (opcional)</label><input id="docDate" type="date"></div><div class="field"><label>Fecha de caducidad / renovación (opcional)</label><input id="docExpiry" type="date"></div></div>
+  <div class="field"><label>Seleccionar archivo (solo demostración)</label><input id="docFile" type="file" accept=".pdf,.jpg,.jpeg,.png"></div>
+  <button class="action" onclick="addDocument()">Añadir a mi lista</button>
+ </div>
+ <div class="card" style="margin-top:15px"><h2 class="section-title">Mis documentos</h2><div id="docList" class="empty">Todavía no has añadido documentos.</div></div>
+ <div class="notice">En esta demo solo se guarda la ficha del documento en este navegador; el archivo no se sube a un servidor. Para la aplicación real añadiremos almacenamiento privado y seguro.</div>
+</section>
+<section id="rules" class="page">
+ <div class="welcome"><div><h1>Normas para mascotas en España</h1><div class="muted">Una guía práctica para saber qué comprobar antes de salir.</div></div></div>
+ <div class="card">
+  <h2 class="section-title">Lo que conviene revisar</h2>
+  <div class="reminder"><div>🪪</div><div><strong>Identificación y documentación</strong><small>Comprueba los requisitos de identificación, registro y documentación sanitaria aplicables en tu comunidad autónoma.</small></div></div>
+  <div class="reminder"><div>🦮</div><div><strong>Espacios públicos</strong><small>Consulta la ordenanza municipal sobre correa, zonas caninas, limpieza y posibles restricciones.</small></div></div>
+  <div class="reminder"><div>🍽️</div><div><strong>Restaurantes, tiendas y alojamientos</strong><small>La admisión puede depender de la política del establecimiento y de las condiciones de acceso que tenga establecidas.</small></div></div>
+  <div class="reminder"><div>🏖️</div><div><strong>Playas para perros</strong><small>Las autorizaciones, temporadas, horarios y zonas permitidas dependen de la normativa local. Verifica siempre la señalización y la ordenanza vigente.</small></div></div>
+  <div class="reminder"><div>🧾</div><div><strong>Responsabilidad y seguro</strong><small>Revisa las obligaciones que correspondan a tu animal y tu situación, incluida la normativa específica para perros potencialmente peligrosos cuando proceda.</small></div></div>
+  <div class="notice">Esta sección es orientativa y no sustituye la consulta de la normativa vigente. Las reglas pueden variar por comunidad autónoma, municipio y establecimiento.</div>
+  <div class="actions"><a class="action secondary" href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-7936" target="_blank" rel="noopener">Consultar Ley 7/2023 (BOE)</a><a class="action secondary" href="https://www.mapa.gob.es/" target="_blank" rel="noopener">Ministerio de Agricultura</a></div>
+ </div>
+</section>
+<section id="travel" class="page">
+ <div class="welcome"><div><h1>Viajar al extranjero</h1><div class="muted">Prepara el viaje de tu mascota antes de reservar.</div></div></div>
+ <div class="card">
+  <h2 class="section-title">Checklist de viaje</h2>
+  <label class="reminder"><input type="checkbox"> <span><strong>Identificación con microchip</strong><small>Comprueba que los datos estén actualizados.</small></span></label>
+  <label class="reminder"><input type="checkbox"> <span><strong>Pasaporte europeo para animales de compañía</strong><small>Para desplazamientos dentro de la UE, cuando corresponda.</small></span></label>
+  <label class="reminder"><input type="checkbox"> <span><strong>Vacunación antirrábica</strong><small>Revisa validez, plazos y requisitos del país de destino.</small></span></label>
+  <label class="reminder"><input type="checkbox"> <span><strong>Requisitos específicos del destino</strong><small>Algunos países exigen tratamientos, certificados o trámites adicionales.</small></span></label>
+  <label class="reminder"><input type="checkbox"> <span><strong>Transporte y alojamiento</strong><small>Confirma por escrito límites de peso, transportín, tarifas y política de admisión.</small></span></label>
+  <label class="reminder"><input type="checkbox"> <span><strong>Viaje fuera de la UE</strong><small>Consulta con suficiente antelación los requisitos de exportación y reentrada en España.</small></span></label>
+  <div class="notice">Los requisitos dependen del país, del tipo de animal y del medio de transporte. No viajes basándote únicamente en esta lista: confirma las condiciones oficiales antes de salir.</div>
+  <div class="actions"><a class="action secondary" href="https://europa.eu/youreurope/citizens/travel/carry/animal-plant/index_es.htm" target="_blank" rel="noopener">Normas para viajar por la UE</a><a class="action secondary" href="https://www.mapa.gob.es/es/ganaderia/temas/comercio-exterior-ganadero/desplazamiento-animales-compania/" target="_blank" rel="noopener">Viajar con animales (MAPA)</a></div>
+ </div>
+</section>
+</main>
+<nav class="nav"><div class="navinner">
+<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Inicio</button>
+<button data-page="places" onclick="showPage('places')"><span>🐾</span>Mapa</button>
+<button data-page="care" onclick="showPage('care')"><span>♡</span>Cuidados</button>
+<button data-page="docs" onclick="showPage('docs')"><span>📁</span>Docs</button>
+<button data-page="rules" onclick="showPage('rules')"><span>🇪🇸</span>España</button>
+<button data-page="travel" onclick="showPage('travel')"><span>✈️</span>Viajes</button>
+</div></nav>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script>
+const demoPlaces=[
+{name:"Café Patitas (demo)",category:"Restaurante",town:"Alicante",detail:"Ejemplo de ficha · condiciones por verificar",emoji:"☕"},
+{name:"Paseo Canino (demo)",category:"Parque",town:"Elche",detail:"Ejemplo de ficha · condiciones por verificar",emoji:"🌳"},
+{name:"Playa Amiga (demo)",category:"Playa",town:"Costa Blanca",detail:"Ejemplo de ficha · normativa local por verificar",emoji:"🏖️"},
+{name:"Hotel Huella (demo)",category:"Hotel",town:"Alicante",detail:"Ejemplo de ficha · política del alojamiento por verificar",emoji:"🏨"},
+{name:"Clínica Veterinaria (demo)",category:"Veterinario",town:"San Juan",detail:"Ejemplo de ficha · datos ficticios",emoji:"🩺"}
+];
+let care=[];
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='places')renderPlaces();if(id==='care')renderCare();window.scrollTo({top:0,behavior:'smooth'})}
+function savePet(){let p={name:petName.value.trim(),species:petSpecies.value,breed:petBreed.value.trim(),birth:petBirth.value,weight:petWeight.value,sex:petSex.value,notes:petNotes.value.trim()};localStorage.setItem('planguau_pet',JSON.stringify(p));updatePet();petSaved.textContent='Guardado ✓';}
+function updatePet(){let p=JSON.parse(localStorage.getItem('planguau_pet')||'{}');petName.value=p.name||'';petSpecies.value=p.species||'Perro';petBreed.value=p.breed||'';petBirth.value=p.birth||'';petWeight.value=p.weight||'';petSex.value=p.sex||'No especificado';petNotes.value=p.notes||'';homeName.textContent=p.name||'Tu mascota';homeMeta.textContent=p.name?[p.species,p.breed,p.weight?p.weight+' kg':''].filter(Boolean).join(' · '):'Añade su perfil para empezar';homeEmoji.textContent=p.species==='Gato'?'🐱':p.species==='Otra'?'🐾':'🐶'}
+function addCare(){let type=careType.value,date=careDate.value,detail=careDetail.value.trim();if(!date){alert('Elige una fecha para el recordatorio.');return}care.push({type,date,detail});localStorage.setItem('planguau_care',JSON.stringify(care));careDetail.value='';careDate.value='';renderCare();updateHomeCare()}
+function renderCare(){care=JSON.parse(localStorage.getItem('planguau_care')||'[]');let el=document.getElementById('careList');if(!care.length){el.innerHTML='<div class="empty">No hay recordatorios todavía.</div>';return}el.innerHTML=care.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((c,i)=>`<div class="reminder"><div class="dot"></div><div style="flex:1"><strong>${esc(c.type)} · ${esc(c.detail||'Sin detalle')}</strong><small>${formatDate(c.date)}</small></div><button class="action secondary" onclick="removeCare(${i})">Eliminar</button></div>`).join('')}
+function removeCare(i){care.splice(i,1);localStorage.setItem('planguau_care',JSON.stringify(care));renderCare();updateHomeCare()}
+function updateHomeCare(){care=JSON.parse(localStorage.getItem('planguau_care')||'[]');let el=document.getElementById('homeReminders');if(!care.length){el.innerHTML='<div class="empty">Todavía no tienes recordatorios. Añade uno en “Cuidados”.</div>';return}el.innerHTML=care.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3).map(c=>`<div class="reminder"><div class="dot"></div><div><strong>${esc(c.type)} · ${esc(c.detail||'Sin detalle')}</strong><small>${formatDate(c.date)}</small></div></div>`).join('')}
+function renderPlaces(){let q=(document.getElementById('placeSearch')?.value||'').toLowerCase(),cat=document.getElementById('placeCategory')?.value||'';let rows=demoPlaces.filter(p=>(!cat||p.category===cat)&&(!q||(p.name+' '+p.town+' '+p.category).toLowerCase().includes(q)));document.getElementById('placeList').innerHTML=rows.length?rows.map(p=>`<div class="place"><div><h3>${p.emoji} ${esc(p.name)}</h3><p>${esc(p.category)} · ${esc(p.town)}<br>${esc(p.detail)}</p></div><span class="tagdemo">DEMO</span></div>`).join(''):'<div class="empty">No hay resultados para esa búsqueda.</div>'}
+function formatDate(s){return new Date(s+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+updatePet();care=JSON.parse(localStorage.getItem('planguau_care')||'[]');renderCare();updateHomeCare();
+
+const planGuauPlaces=[
+ {name:"Restaurante demo",category:"Restaurantes",town:"Alicante",lat:38.3452,lng:-0.4810,detail:"Ficha ficticia. Acceso por verificar."},
+ {name:"Clínica veterinaria demo",category:"Veterinarios",town:"San Juan",lat:38.4010,lng:-0.4360,detail:"Ficha ficticia. Datos por verificar."},
+ {name:"Hotel demo",category:"Hoteles",town:"El Campello",lat:38.4280,lng:-0.3970,detail:"Ficha ficticia. Política de mascotas por verificar."},
+ {name:"Playa canina demo",category:"Playa perros",town:"Villajoyosa",lat:38.5070,lng:-0.2290,detail:"Ficha ficticia. Normativa local por verificar."},
+ {name:"Parque canino demo",category:"Parques perros",town:"Elche",lat:38.2660,lng:-0.6980,detail:"Ficha ficticia. Datos por verificar."},
+ {name:"Tienda de mascotas demo",category:"Tiendas de perros",town:"Alicante",lat:38.3570,lng:-0.4900,detail:"Ficha ficticia. Datos por verificar."},
+ {name:"Otro lugar demo",category:"Otros",town:"Santa Pola",lat:38.1910,lng:-0.5550,detail:"Ficha ficticia. Datos por verificar."}
+];
+let planGuauMap=null,planGuauMarkers=[];
+function renderPlaces(){
+ const q=(document.getElementById('placeSearch')?.value||'').toLowerCase();
+ const cat=document.getElementById('placeCategory')?.value||'';
+ const rows=planGuauPlaces.filter(p=>(!cat||p.category===cat)&&(!q||(p.name+' '+p.town+' '+p.category).toLowerCase().includes(q)));
+ const list=document.getElementById('placeList');
+ if(list) list.innerHTML=rows.length?rows.map(p=>`<div class="place"><div><h3>🐾 ${esc(p.name)}</h3><p>${esc(p.category)} · ${esc(p.town)}<br>${esc(p.detail)}</p></div><span class="tagdemo">DEMO</span></div>`).join(''):'<div class="empty">No hay resultados para esa búsqueda.</div>';
+ if(typeof L==='undefined') return;
+ if(!planGuauMap){planGuauMap=L.map('map').setView([38.35,-0.48],9);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(planGuauMap)}
+ planGuauMarkers.forEach(m=>planGuauMap.removeLayer(m));planGuauMarkers=[];
+ rows.forEach(p=>{let icon=L.divIcon({className:'paw-marker',html:'🐾',iconSize:[36,36],iconAnchor:[18,18]});let marker=L.marker([p.lat,p.lng],{icon}).addTo(planGuauMap).bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.category)} · ${esc(p.town)}<br><small>${esc(p.detail)}</small>`);planGuauMarkers.push(marker)});
+ setTimeout(()=>planGuauMap.invalidateSize(),150);
+}
+function addDocument(){
+ const type=document.getElementById('docType').value,name=document.getElementById('docName').value.trim(),date=document.getElementById('docDate').value,expiry=document.getElementById('docExpiry').value,file=document.getElementById('docFile').files[0];
+ if(!name){alert('Añade un nombre o descripción para el documento.');return}
+ let docs=JSON.parse(localStorage.getItem('planguau_docs')||'[]');docs.push({type,name,date,expiry,file:file?file.name:''});localStorage.setItem('planguau_docs',JSON.stringify(docs));document.getElementById('docName').value='';document.getElementById('docFile').value='';renderDocuments();
+}
+function renderDocuments(){
+ let docs=JSON.parse(localStorage.getItem('planguau_docs')||'[]'),el=document.getElementById('docList');if(!el)return;
+ el.innerHTML=docs.length?docs.map((d,i)=>`<div class="docrow"><div><strong>${esc(d.name)}</strong><br><small class="muted">${esc(d.type)}${d.expiry?' · Renovar: '+formatDate(d.expiry):''}${d.file?' · Archivo seleccionado: '+esc(d.file):''}</small></div><button class="action secondary" onclick="deleteDocument(${i})">Eliminar</button></div>`).join(''):'<div class="empty">Todavía no has añadido documentos.</div>';
+}
+function deleteDocument(i){let docs=JSON.parse(localStorage.getItem('planguau_docs')||'[]');docs.splice(i,1);localStorage.setItem('planguau_docs',JSON.stringify(docs));renderDocuments()}
+const originalShowPage=showPage;
+showPage=function(id){originalShowPage(id);if(id==='places')renderPlaces();if(id==='docs')renderDocuments()};
+renderDocuments();
+renderPlaces();
+</script>
+</body></html>
